@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Sped up the home page by loading items for all sections in one query and
   computing average turnaround without hydrating every item.
+- Updated 3rd party dependencies.
 
 ### Fixed
 
