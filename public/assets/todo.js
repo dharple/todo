@@ -70,7 +70,9 @@ $(document).ready(function() {
         let ctx = document.getElementById('tasksByWeek').getContext('2d');
         window.myDoughnut = new Chart(ctx, noPrintConfig);
 
+        // Render at 6x the CSS size (~600 dpi), so that the chart prints sharply.
         let printConfig = $.extend({}, config);
+        printConfig.options = $.extend({}, config.options, {devicePixelRatio: 6});
         printConfig.data.datasets[0].backgroundColor = '#ffffff';
         printConfig.data.datasets[0].borderColor = '#000000';
         ctx = document.getElementById('tasksByWeek2').getContext('2d');
