@@ -15,6 +15,7 @@ namespace App\Http\Controllers;
 
 use App\Analytics\ItemStats;
 use App\Models\Item;
+use App\Models\Section;
 use App\Models\User;
 use App\Renderer\DisplayConfig;
 use App\Renderer\DisplayHelper;
@@ -35,6 +36,25 @@ class ItemController extends Controller
      * @var string
      */
     protected const DISPLAY_CONFIG = 'display-config';
+
+    /**
+     * Loads one of the user's sections.
+     *
+     * @param User $user      The user that the section must belong to.
+     * @param int  $sectionId The section to load.
+     *
+     * @throws \Exception If the user has no such section.
+     */
+    protected function findSection(User $user, int $sectionId): Section
+    {
+        $section = $user->sections()->find($sectionId);
+
+        if ($section === null) {
+            throw new \Exception(sprintf('Unable to load section #%d', $sectionId));
+        }
+
+        return $section;
+    }
 
     /**
      * Displays the main to-do list.
@@ -120,7 +140,7 @@ class ItemController extends Controller
         if (!empty($markDoneButton)) {
             try {
                 foreach ($itemIds as $itemId) {
-                    $item = Item::find($itemId);
+                    $item = $user->items()->find($itemId);
 
                     if ($item === null) {
                         $errors[] = sprintf('Unable to load item #%s', $itemId);
@@ -149,7 +169,7 @@ class ItemController extends Controller
         } elseif (!empty($duplicateButton)) {
             try {
                 foreach ($itemIds as $itemId) {
-                    $item = Item::find($itemId);
+                    $item = $user->items()->find($itemId);
 
                     if ($item === null) {
                         $errors[] = sprintf('Unable to load item #%s', $itemId);
@@ -208,7 +228,7 @@ class ItemController extends Controller
 
         try {
             $tasks     = preg_split('/[\r\n]/', (string) $request->input('tasks', ''));
-            $sectionId = (int) $request->input('section', 0);
+            $sectionId = $this->findSection($user, (int) $request->input('section', 0))->getId();
             foreach ($tasks as $task) {
                 $task = trim((string) $task);
                 if ($task === '') {
@@ -342,7 +362,7 @@ class ItemController extends Controller
                     }
                 }
 
-                $item->section_id = (int) ($sectionData[$itemId] ?? 0);
+                $item->section_id = $this->findSection($user, (int) ($sectionData[$itemId] ?? 0))->getId();
                 $item
                     ->setPriority((int) ($priorityData[$itemId] ?? $priorityLevels['normal']))
                     ->setTask((string) $taskData[$itemId])
@@ -424,7 +444,7 @@ class ItemController extends Controller
         if ($request->input('submitButton') === 'Update') {
             try {
                 foreach ((array) $request->input('itemPriority', []) as $itemId => $priority) {
-                    $item = Item::find($itemId);
+                    $item = $user->items()->find($itemId);
 
                     if ($item === null) {
                         $errors[] = sprintf('Unable to load item #%s', $itemId);
