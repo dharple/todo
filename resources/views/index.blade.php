@@ -1,4 +1,4 @@
-@extends('layouts.base')
+@extends('layouts.app')
 
 @section('title', 'To Do List For ' . now()->format('F jS, Y'))
 
