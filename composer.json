@@ -10,7 +10,6 @@
         "laravel/tinker": "^3.0.2"
     },
     "require-dev": {
-        "driftingly/rector-laravel": "^2.4",
         "fakerphp/faker": "^1.24.1",
         "fruitcake/laravel-debugbar": "^4.2.8",
         "larastan/larastan": "^3.10.0",
@@ -19,7 +18,7 @@
         "nunomaduro/collision": "^8.9.4",
         "outsanity/phpcs": "^1.1.0",
         "phpunit/phpunit": "^12.5.28",
-        "rector/rector": "^2.4.5"
+        "rector/rector": "^2.9.5"
     },
     "config": {
         "optimize-autoloader": true,
