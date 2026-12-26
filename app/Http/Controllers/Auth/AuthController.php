@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -35,32 +36,29 @@ class AuthController extends Controller
             return redirect()->route('index');
         }
 
+        // Rejected input is kept too, so this may not be a string.
+        $username = $request->old('username');
+
         return view('auth.login', [
-            'errors'        => session('controller_errors', []),
-            'last_username' => session('_old_input.username', ''),
+            'last_username' => is_string($username) ? $username : '',
         ]);
     }
 
     /**
      * Handles the login form submission.
      *
-     * @param Request $request The current HTTP request.
+     * @param LoginRequest $request The validated login request.
      */
-    public function loginPost(Request $request): RedirectResponse
+    public function loginPost(LoginRequest $request): RedirectResponse
     {
-        $credentials = [
-            'username' => $request->input('username', ''),
-            'password' => $request->input('password', ''),
-        ];
-
-        if (Auth::attempt($credentials)) {
+        if (Auth::attempt($request->validated())) {
             $request->session()->regenerate();
             return redirect()->route('index');
         }
 
         return redirect()->route('login')
-            ->with('controller_errors', ['Invalid credentials.'])
-            ->with('_old_input.username', $credentials['username']);
+            ->withErrors(['username' => 'Invalid credentials.'])
+            ->onlyInput('username');
     }
 
     /**

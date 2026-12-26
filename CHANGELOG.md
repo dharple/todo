@@ -25,6 +25,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Content-Security-Policy no longer allows every script and stylesheet on
   cdnjs, only the ones that the app uses.
+- Fixed a login error that revealed whether a username exists.
 - Users can no longer change other users' items, or add items to other users'
   sections.
 

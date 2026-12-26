@@ -76,10 +76,9 @@ class AppServiceProvider extends ServiceProvider
         Log::warning('Login attempts throttled', ['ip' => $request->ip()]);
 
         $seconds = (int) ($headers['Retry-After'] ?? 60);
-        $username = $request->input('username');
 
         return redirect()->route('login')
-            ->with('controller_errors', ['Too many login attempts. Please try again in ' . $seconds . ' seconds.'])
-            ->with('_old_input.username', is_string($username) ? $username : '');
+            ->withErrors(['username' => 'Too many login attempts. Please try again in ' . $seconds . ' seconds.'])
+            ->onlyInput('username');
     }
 }

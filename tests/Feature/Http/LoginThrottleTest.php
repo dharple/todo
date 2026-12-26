@@ -47,7 +47,7 @@ class LoginThrottleTest extends TestCase
     private function assertNotThrottled(TestResponse $response): void
     {
         $response->assertRedirect(route('login'));
-        $response->assertSessionHas('controller_errors', ['Invalid credentials.']);
+        $response->assertSessionHasErrors(['username' => 'Invalid credentials.']);
     }
 
     /**
@@ -92,12 +92,18 @@ class LoginThrottleTest extends TestCase
     }
 
     /**
-     * Rejects an array in place of the username without an error.
+     * Limits attempts with an array in place of the username, and still shows
+     * the login page.
      */
-    public function testNonStringUsernameIsHandled(): void
+    public function testNonStringUsernameIsThrottled(): void
     {
-        $this->post('/login', ['username' => ['someone'], 'password' => 'wrong'])
-            ->assertRedirect(route('login'));
+        for ($i = 1; $i <= config('custom.throttling.login.ip.maxAttempts'); $i++) {
+            $this->post('/login', ['username' => ['someone'], 'password' => 'wrong'])
+                ->assertRedirect(route('login'))
+                ->assertSessionHasErrors(['username' => 'The username field must be a string.']);
+        }
+
+        $this->assertThrottled($this->post('/login', ['username' => ['someone'], 'password' => 'wrong']));
     }
 
     /**
