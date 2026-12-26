@@ -26,8 +26,6 @@ class ContentSecurityPolicy
      * Joins directive names and their sources into a policy string.
      *
      * @param array<string, list<string>> $directives Directive names mapped to their sources.
-     *
-     * @return string
      */
     private function buildPolicy(array $directives): string
     {
@@ -44,8 +42,6 @@ class ContentSecurityPolicy
      *
      * @param Request $request The incoming request.
      * @param Closure $next    The next handler in the pipeline.
-     *
-     * @return Response
      */
     public function handle(Request $request, Closure $next): Response
     {

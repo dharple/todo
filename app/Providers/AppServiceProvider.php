@@ -70,8 +70,6 @@ class AppServiceProvider extends ServiceProvider
      *
      * @param Request                   $request The current HTTP request.
      * @param array<string, int|string> $headers The rate limit headers.
-     *
-     * @return RedirectResponse
      */
     private function respondToThrottledLogin(Request $request, array $headers): RedirectResponse
     {

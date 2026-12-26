@@ -46,20 +46,23 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Item extends Model
 {
     /**
-     * Attribute casting map.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'completed_at' => 'datetime',
-    ];
-
-    /**
      * Whether the model uses created_at and updated_at columns.
      *
      * @var bool
      */
     public $timestamps = true;
+
+    /**
+     * Attribute casting map.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'completed_at' => 'datetime',
+        ];
+    }
 
     /**
      * Returns the completion stamp.

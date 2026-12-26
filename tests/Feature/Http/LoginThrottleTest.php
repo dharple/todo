@@ -32,8 +32,6 @@ class LoginThrottleTest extends TestCase
      * @param string                $username   The username to log in as.
      * @param string                $remoteAddr The connecting IP.
      * @param array<string, string> $headers    Extra request headers.
-     *
-     * @return TestResponse
      */
     private function attempt(string $username, string $remoteAddr = '203.0.113.10', array $headers = []): TestResponse
     {

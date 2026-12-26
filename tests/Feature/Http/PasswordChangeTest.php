@@ -61,8 +61,6 @@ class PasswordChangeTest extends TestCase
      * Submits the password form.
      *
      * @param array<string, mixed> $input Fields that differ from a valid submission.
-     *
-     * @return TestResponse
      */
     private function change(array $input = []): TestResponse
     {

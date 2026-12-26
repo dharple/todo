@@ -93,6 +93,6 @@ class TrustProxiesTest extends TestCase
         $this->withServerVariables(['REMOTE_ADDR' => $remoteAddr])
             ->get('/test-client-ip', $headers)
             ->assertOk()
-            ->assertSee($expected, false);
+            ->assertSeeHtml($expected);
     }
 }
