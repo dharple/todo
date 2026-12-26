@@ -49,9 +49,40 @@ class ContentSecurityPolicyTest extends TestCase
         $policy = (string) $response->headers->get(self::ENFORCE);
 
         $this->assertStringContainsString("default-src 'self'", $policy);
-        $this->assertStringContainsString("script-src 'self' https://cdnjs.cloudflare.com", $policy);
+        $this->assertMatchesRegularExpression("/script-src 'self' 'nonce-[^' ]+'(;|$)/", $policy);
+        $this->assertMatchesRegularExpression("/style-src 'self' 'nonce-[^' ]+'(;|$)/", $policy);
         $this->assertStringContainsString("frame-ancestors 'none'", $policy);
         $this->assertStringNotContainsString('unsafe-inline', $policy);
+    }
+
+    /**
+     * Puts the nonce from the policy on every script and stylesheet from
+     * another site, since the policy doesn't allow those sites, and uses a new
+     * nonce for each response.
+     */
+    public function testExternalAssetsHaveNonce(): void
+    {
+        $nonces = [];
+
+        for ($i = 0; $i < 2; $i++) {
+            $response = $this->get('/login')->assertOk();
+
+            $policy = (string) $response->headers->get(self::ENFORCE);
+            $content = (string) $response->getContent();
+
+            foreach (['script-src' => '<script[^>]+src', 'style-src' => '<link[^>]+href'] as $directive => $tag) {
+                $this->assertSame(1, preg_match('/' . $directive . " [^;]*'nonce-([^']+)'/", $policy, $matches));
+                $this->assertGreaterThan(0, preg_match_all('/' . $tag . '="https:[^>]+>/', $content, $tags));
+
+                foreach ($tags[0] as $external) {
+                    $this->assertStringContainsString('nonce="' . $matches[1] . '"', $external);
+                }
+
+                $nonces[$i] = $matches[1];
+            }
+        }
+
+        $this->assertNotSame($nonces[0], $nonces[1]);
     }
 
     /**

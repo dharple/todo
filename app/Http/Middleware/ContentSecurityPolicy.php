@@ -15,6 +15,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -45,9 +46,22 @@ class ContentSecurityPolicy
      */
     public function handle(Request $request, Closure $next): Response
     {
+        // A fresh nonce on every response allows the layout's script and
+        // stylesheet tags, which read it from Vite::cspNonce(), so it has to be
+        // set before the page renders.
+        $nonce = Vite::useCspNonce(base64_encode(random_bytes(16)));
+
         $response = $next($request);
 
-        $policy = $this->buildPolicy((array) config('custom.csp.directives', []));
+        $directives = (array) config('custom.csp.directives', []);
+
+        foreach (['script-src', 'style-src'] as $name) {
+            if (isset($directives[$name])) {
+                $directives[$name][] = "'nonce-" . $nonce . "'";
+            }
+        }
+
+        $policy = $this->buildPolicy($directives);
         if ($policy === '') {
             return $response;
         }
