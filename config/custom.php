@@ -71,6 +71,10 @@ return [
                 'decaySeconds' => 60,
             ],
         ],
+        'password_change' => [
+            'maxAttempts' => 5,
+            'decaySeconds' => 60,
+        ],
     ],
 
 ];

@@ -35,6 +35,7 @@ class AppServiceProvider extends ServiceProvider
         Password::defaults(fn () => Password::min(config('custom.password.min'))->uncompromised());
 
         RateLimiter::for('login', $this->limitLogins(...));
+        RateLimiter::for('password-change', $this->limitPasswordChanges(...));
     }
 
     /**
@@ -59,6 +60,19 @@ class AppServiceProvider extends ServiceProvider
     }
 
     /**
+     * Returns the limit applied to password changes, which check the current
+     * password.
+     *
+     * @param Request $request The current HTTP request.
+     */
+    private function limitPasswordChanges(Request $request): Limit
+    {
+        return Limit::perSecond(...config('custom.throttling.password_change'))
+            ->by((string) $request->user()?->getAuthIdentifier())
+            ->response($this->respondToThrottledPasswordChange(...));
+    }
+
+    /**
      * Register any application services.
      */
     public function register(): void
@@ -80,5 +94,24 @@ class AppServiceProvider extends ServiceProvider
         return redirect()->route('login')
             ->withErrors(['username' => 'Too many login attempts. Please try again in ' . $seconds . ' seconds.'])
             ->onlyInput('username');
+    }
+
+    /**
+     * Returns to the password form with an error when attempts are throttled.
+     *
+     * @param Request                   $request The current HTTP request.
+     * @param array<string, int|string> $headers The rate limit headers.
+     */
+    private function respondToThrottledPasswordChange(Request $request, array $headers): RedirectResponse
+    {
+        Log::warning('Password change attempts throttled', [
+            'ip'   => $request->ip(),
+            'user' => $request->user()?->getAuthIdentifier(),
+        ]);
+
+        $seconds = (int) ($headers['Retry-After'] ?? 60);
+
+        return redirect()->route('password')
+            ->withErrors(['current_password' => 'Too many attempts. Please try again in ' . $seconds . ' seconds.']);
     }
 }

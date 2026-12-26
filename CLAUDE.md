@@ -83,7 +83,7 @@ vendor/bin/phpunit --filter <pattern> # Run unit tests matching a given pattern
 
 **Timezone**: `App\Http\Middleware\SetTimezone` sets `date_default_timezone_set()` on every authenticated request via the web middleware stack (registered in `bootstrap/app.php`).
 
-**Login throttling**: `POST /login` uses the `login` rate limiter defined in `AppServiceProvider`: 3/minute per IP and 5/minute per username, configured under `custom.throttling.login` in `config/custom.php`. The username limit is the backstop if the client IP is forged or rotated.
+**Login throttling**: `POST /login` uses the `login` rate limiter defined in `AppServiceProvider`: 3/minute per IP and 5/minute per username, configured under `custom.throttling.login` in `config/custom.php`. The username limit is the backstop if the client IP is forged or rotated. `POST /password` checks the current password, so it uses the `password-change` limiter: 5/minute per user, configured under `custom.throttling.password_change`.
 
 **Password rules**: `Password::defaults()` is set in `AppServiceProvider`: a minimum length from `custom.password.min` in `config/custom.php`, plus a Have I Been Pwned check (skipped if the service is unreachable). It applies to the password page (`App\Http\Requests\PasswordRequest`), `user:add`, and `user:password`. Tests that set a password must fake `api.pwnedpasswords.com`.
 

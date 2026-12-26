@@ -40,7 +40,7 @@ Route::middleware(['auth', 'auth.session', SetTimezone::class])->group(function 
     Route::post('/account', [AccountController::class, 'accountPost'])->name('account_edit');
 
     Route::get('/password', [AccountController::class, 'password'])->name('password');
-    Route::post('/password', [AccountController::class, 'passwordPost']);
+    Route::post('/password', [AccountController::class, 'passwordPost'])->middleware('throttle:password-change');
 
     Route::get('/history', [HistoryController::class, 'showDone'])->name('show_done');
 });

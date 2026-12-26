@@ -140,6 +140,34 @@ class PasswordChangeTest extends TestCase
     }
 
     /**
+     * Limits guesses at the current password, per user, even if a later guess
+     * is right.
+     */
+    public function testThrottlesGuesses(): void
+    {
+        for ($i = 1; $i <= config('custom.throttling.password_change.maxAttempts'); $i++) {
+            $this->change(['current_password' => 'wrong'])
+                ->assertSessionHasErrors(['current_password' => 'The password is incorrect.']);
+        }
+
+        $response = $this->change();
+        $response->assertRedirect(route('password'));
+        $this->followRedirects($response)->assertOk()->assertSee('Too many attempts');
+        $this->assertTrue(Hash::check(self::CURRENT, $this->user->fresh()->getPassword()));
+
+        $this->user = User::create([
+            'fullname' => 'Other User',
+            'password' => Hash::make(self::CURRENT),
+            'timezone' => 'UTC',
+            'username' => 'otheruser',
+        ]);
+        $this->flushSession();
+
+        $this->change()->assertRedirect(route('index'))->assertSessionHasNoErrors();
+        $this->assertTrue(Hash::check(self::VALID, $this->user->fresh()->getPassword()));
+    }
+
+    /**
      * Keeps spaces around the password, since the login form does too.
      */
     public function testKeepsSurroundingSpaces(): void
