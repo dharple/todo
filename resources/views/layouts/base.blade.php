@@ -40,8 +40,8 @@
             integrity="sha512-e4zOZ7FnTZI7kJRWkYI2JKl3+U1FbaFBGa6dOOO6uzKg78sRp48AqLVMpOPjezjoSn4M8RsrbBAvQclR3x7riA=="
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script
-            src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.2/chart.umd.min.js"
-            integrity="sha512-yimJPlA2LwcTVkyKcDs3Xa5/6NNIeyMJeqmKWu6ExzL1I2Xf/BsISw9cVQWiu4jQR2dnbYV6g2O3/jZ1qIUaKQ=="
+            src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.6.4/chart.umd.min.js"
+            integrity="sha512-pnU17Y0qR5fo5oyWmlxHg/7wlUhRfnsjjuDmPzWm4e4xowQ/dj/soMhdcbaJLOWE068+EDY1wpMwtvU0dPZtdQ=="
             crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <script src="{{ asset('js/app.js') }}"></script>
     </body>
