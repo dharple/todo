@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Yearly summary on the home page no longer lists empty years before the
   first completed item.
 - Passwords changed on the website no longer lose leading and trailing spaces.
+- Added the missing doctype, so browsers no longer render pages in quirks mode.
 
 ### Security
 
