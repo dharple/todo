@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Console\Concerns\PromptsForPassword;
 use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -26,6 +27,8 @@ use Illuminate\Support\Facades\Hash;
 #[Signature('user:password {username : User whose password is to be changed}')]
 class UserPasswordCommand extends Command
 {
+    use PromptsForPassword;
+
     /**
      * Executes the command.
      */
@@ -33,11 +36,9 @@ class UserPasswordCommand extends Command
     {
         $username = (string) $this->argument('username');
 
-        $password = (string) $this->secret('Set password to');
-        $confirm  = (string) $this->secret('Confirm password');
+        $password = $this->promptForPassword();
 
-        if ($password !== $confirm) {
-            $this->error('Passwords do not match');
+        if ($password === null) {
             return self::FAILURE;
         }
 

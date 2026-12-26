@@ -21,7 +21,7 @@
     <body>
         <div class="container">
             @if (!empty($errors ?? []))
-                @foreach ($errors as $error)
+                @foreach (is_array($errors) ? $errors : $errors->all() as $error)
                     <div class="alert alert-danger">{{ $error }}</div>
                 @endforeach
             @endif

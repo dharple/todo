@@ -33,6 +33,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Passwords
+    |--------------------------------------------------------------------------
+    |
+    | The minimum length of new passwords.  NIST SP 800-63B recommends at least
+    | 15 characters when a password is the only authentication factor, and
+    | recommends against requiring a mix of character types.
+    |
+    */
+
+    'password' => [
+        'min' => 15,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Throttling
     |--------------------------------------------------------------------------
     |

@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Console\Concerns\PromptsForPassword;
 use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
@@ -28,6 +29,8 @@ use Illuminate\Support\Facades\Hash;
 )]
 class UserAddCommand extends Command
 {
+    use PromptsForPassword;
+
     /**
      * Default timezone to use for users.
      *
@@ -44,11 +47,9 @@ class UserAddCommand extends Command
         $fullname = (string) ($this->argument('fullname') ?? $username);
         $timezone = (string) ($this->argument('timezone') ?? self::DEFAULT_TIMEZONE);
 
-        $password = (string) $this->secret('Set password to');
-        $confirm  = (string) $this->secret('Confirm password');
+        $password = $this->promptForPassword();
 
-        if ($password !== $confirm) {
-            $this->error('Passwords do not match');
+        if ($password === null) {
             return self::FAILURE;
         }
 

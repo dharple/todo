@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- New passwords must be at least 15 characters long, and must not appear in a
+  known data leak.
 - Sped up the home page by loading items for all sections in one query and
   computing average turnaround without hydrating every item.
 - Updated 3rd party dependencies.
@@ -17,6 +19,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Yearly summary on the home page no longer lists empty years before the
   first completed item.
+- Passwords changed on the website no longer lose leading and trailing spaces.
 
 ## [3.0.0] - 2026-11-22
 
