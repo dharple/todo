@@ -61,6 +61,19 @@ class LoginTest extends TestCase
     }
 
     /**
+     * Pads failed logins for unknown emails, which skip the password check, so
+     * that they take as long as those for known emails.
+     */
+    public function testFailedLoginsArePadded(): void
+    {
+        $start = hrtime(true);
+        $this->post('/login', ['username' => 'unknown', 'password' => 'wrong'])
+            ->assertSessionHasErrors('username');
+
+        $this->assertGreaterThanOrEqual(500, (hrtime(true) - $start) / 1e6);
+    }
+
+    /**
      * Rejects bad passwords the same way for known and unknown usernames, so
      * that the response doesn't reveal which exist.
      *

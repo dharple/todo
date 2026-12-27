@@ -114,4 +114,18 @@ return [
 
     'password_timeout' => env('AUTH_PASSWORD_TIMEOUT', 10800),
 
+    /*
+    |--------------------------------------------------------------------------
+    | Failed Login Padding
+    |--------------------------------------------------------------------------
+    |
+    | The minimum time that a failed login takes, in microseconds.  This must be
+    | longer than a password check, which only runs for known emails; otherwise
+    | the response time reveals which emails have an account.  Checks take about
+    | 280 ms on Laravel Cloud, which is longer than Laravel's default of 200 ms.
+    |
+    */
+
+    'timebox_duration' => 500000,
+
 ];

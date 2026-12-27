@@ -62,6 +62,17 @@ class LoginThrottleTest extends TestCase
     }
 
     /**
+     * Speeds up failed logins.
+     */
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // These tests don't depend on the padding of failed logins.
+        config(['auth.timebox_duration' => 1000]);
+    }
+
+    /**
      * Clears the Laravel Cloud marker set by some tests.
      */
     protected function tearDown(): void
