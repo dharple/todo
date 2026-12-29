@@ -5,7 +5,11 @@
     <ul class="list">
         @foreach ($items as $item)
             <li>
-                <input class="list-item" id="item-{{ $item->getId() }}" type="text" size="3" align="right" name="itemPriority[{{ $item->getId() }}]" value="{{ $item->getPriority() }}" />
+                @include('partials.form.priority', [
+                    'selectId' => 'item-' . $item->getId(),
+                    'selectName' => 'itemPriority[' . $item->getId() . ']',
+                    'selectedPriority' => $item->getPriority(),
+                ])
                 <label class="list-item-label" for="item-{{ $item->getId() }}">
                     <span class="@if ($item->getStatus() !== 'Open') closed @elseif ($item->getStatus() === 'Deleted') deleted @elseif ($item->getPriority() <= $priorityHigh) high-priority @elseif ($item->getPriority() >= $priorityLow) low-priority @endif">
                         {{ $item->getTask() }}

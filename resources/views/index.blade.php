@@ -83,7 +83,7 @@
             @endforeach
             <br />
 
-            Filter Priority:&nbsp;&nbsp;
+            Filter Urgency:&nbsp;&nbsp;
             @foreach ($filterPriorityValues as $value => $label)
                 @if ($config->getFilterPriority() === $value)
                     {{ $label }}
@@ -93,7 +93,7 @@
             @endforeach
             <br />
 
-            Show Priority:&nbsp;&nbsp;
+            Show Urgency:&nbsp;&nbsp;
             @foreach ($showPriorityValues as $value => $label)
                 @if ($config->getShowPriority() === $value)
                     {{ $label }}
@@ -162,7 +162,7 @@
                     @endif
                     <input type="submit" class="btn btn-secondary" name="editButton" value="Edit" />
                     <input type="submit" class="btn btn-primary" name="markDoneButton" value="Mark Done" />
-                    <input type="submit" class="btn btn-secondary" name="prioritizeButton" value="Prioritize" />
+                    <input type="submit" class="btn btn-secondary" name="prioritizeButton" value="Edit Urgency" />
                     @if ($showAdvanced)
                         </div>
                         <div>
@@ -174,7 +174,7 @@
                 @else
                     <button type="button" class="btn btn-secondary" disabled="disabled">Edit</button>
                     <button type="button" class="btn btn-primary" disabled="disabled">Mark Done</button>
-                    <button type="button" class="btn btn-secondary" disabled="disabled">Prioritize</button>
+                    <button type="button" class="btn btn-secondary" disabled="disabled">Edit Urgency</button>
                 @endif
             </div>
             <div class="col-sm-12 col-lg-4 mb-2 text-center">

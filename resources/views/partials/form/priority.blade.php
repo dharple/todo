@@ -1,5 +1,14 @@
-<select name="{{ $selectName ?? 'priority' }}">
-    @for ($priority = $priorityLevels['high']; $priority <= $priorityLevels['low']; $priority++)
-        <option value="{{ $priority }}" @if ($priority == ($selectedPriority ?? $priorityLevels['normal'])) selected @endif>{{ $priority }}</option>
-    @endfor
+@php
+    $selectedPriority = $selectedPriority ?? $priorityLevels['normal'];
+    $selectedUrgency = \App\Renderer\DisplayHelper::getUrgencyLabel($selectedPriority);
+@endphp
+<select name="{{ $selectName ?? 'priority' }}" @isset($selectId) id="{{ $selectId }}" class="list-item" @endisset>
+    @foreach (['high', 'normal', 'low'] as $level)
+        @php
+            $priority = $priorityLevels[$level];
+            $label = \App\Renderer\DisplayHelper::getUrgencyLabel($priority);
+            $selected = $label === $selectedUrgency;
+        @endphp
+        <option value="{{ $selected ? $selectedPriority : $priority }}" @selected($selected)>{{ $label }}</option>
+    @endforeach
 </select>

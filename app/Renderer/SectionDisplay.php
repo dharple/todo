@@ -115,11 +115,11 @@ class SectionDisplay extends BaseDisplay
         $priorityLevels = DisplayHelper::getPriorityLevels();
 
         if ($this->config->getFilterPriority() == 'high') {
-            $qb->where('priority', $priorityLevels['high']);
+            $qb->where('priority', '<', $priorityLevels['normal']);
         } elseif ($this->config->getFilterPriority() == 'normal') {
-            $qb->where('priority', '<=', $priorityLevels['normal']);
+            $qb->where('priority', $priorityLevels['normal']);
         } elseif ($this->config->getFilterPriority() == 'low') {
-            $qb->where('priority', '<=', $priorityLevels['low']);
+            $qb->where('priority', '>', $priorityLevels['normal']);
         }
     }
 
@@ -198,9 +198,10 @@ class SectionDisplay extends BaseDisplay
         $this->output = $this->render($template, [
             'filterSection'  => $this->config->getFilterSection(),
             'items'          => $items,
-            'priorityHigh'   => 2,
+            'priorityLevels' => $priorityLevels,
+            'priorityHigh'   => $priorityLevels['normal'] - 1,
             'priorityNormal' => $priorityLevels['normal'],
-            'priorityLow'    => $priorityLevels['low'],
+            'priorityLow'    => $priorityLevels['normal'] + 1,
             'section'        => $this->section,
             'showPriority'   => $this->config->getShowPriority(),
         ]);

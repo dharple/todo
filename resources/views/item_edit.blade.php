@@ -50,7 +50,7 @@
             <input type="hidden" name="status[{{ $itemId }}]" value="Open">
         @endif
 
-        Priority:
+        Urgency:
         @php
             $selectedPriority = $item->getId() ? $item->getPriority() : ($priorityLevels['normal'] ?? 5);
             $selectName = 'priority[' . $itemId . ']';

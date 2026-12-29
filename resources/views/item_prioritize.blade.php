@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Priority Editor')
+@section('title', 'Urgency Editor')
 
 @section('body')
-@include('partials.page.head', ['title' => 'Priority Editor'])
+@include('partials.page.head', ['title' => 'Urgency Editor'])
 
 <form method="POST" action="{{ route('item_prioritize') }}">
     @csrf

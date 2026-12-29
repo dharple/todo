@@ -13,7 +13,7 @@
         <div class="row item-row">
             <div class="col-1 text-end no-print">
                 @if ($showPriority === 'y' || ($showPriority === 'above_normal' && $item->getPriority() < $priorityNormal))
-                    {{ $item->getPriority() }}
+                    {{ \App\Renderer\DisplayHelper::getUrgencyLabel($item->getPriority()) }}
                 @endif
                 <span>
                     <input class="list-item" id="item-{{ $item->getId() }}" type="checkbox" name="itemIds[]" value="{{ $item->getId() }}"/>
@@ -21,7 +21,7 @@
             </div>
             <div class="col-1 text-end print">
                 @if ($showPriority === 'y' || ($showPriority === 'above_normal' && $item->getPriority() < $priorityNormal))
-                    {{ $item->getPriority() }}
+                    {{ \App\Renderer\DisplayHelper::getUrgencyLabel($item->getPriority()) }}
                 @endif
             </div>
             <div class="col-1 checkboxes print">

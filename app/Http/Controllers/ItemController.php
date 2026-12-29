@@ -461,7 +461,7 @@ class ItemController extends Controller
                     $item->setPriority($priority)->save();
                 }
             } catch (\Exception $e) {
-                $errors[] = sprintf('Failed to change priorities: %s', $e->getMessage());
+                $errors[] = sprintf('Failed to change urgency: %s', $e->getMessage());
             }
         }
 

@@ -14,7 +14,7 @@
     @include('partials.form.section')
     <br />
 
-    Priority:
+    Urgency:
     @php $selectedPriority = $selectedPriority; @endphp
     @include('partials.form.priority')
     <br />

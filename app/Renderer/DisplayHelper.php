@@ -120,9 +120,9 @@ class DisplayHelper
         $priorityLevels = static::getPriorityLevels();
         return [
             'all'    => 'All',
-            'high'   => '' . $priorityLevels['high'],
-            'normal' => $priorityLevels['high'] . '-' . $priorityLevels['normal'],
-            'low'    => $priorityLevels['high'] . '-' . $priorityLevels['low'],
+            'high'   => static::getUrgencyLabel($priorityLevels['high']),
+            'normal' => static::getUrgencyLabel($priorityLevels['normal']),
+            'low'    => static::getUrgencyLabel($priorityLevels['low']),
         ];
     }
 
@@ -144,6 +144,19 @@ class DisplayHelper
     }
 
     /**
+     * Groups existing numeric priorities around the default value.
+     */
+    public static function getUrgencyLabel(int $priority): string
+    {
+        $normal = static::getPriorityLevels()['normal'];
+        return match (true) {
+            $priority < $normal => 'ASAP',
+            $priority > $normal => 'Later',
+            default             => 'Soon',
+        };
+    }
+
+    /**
      * Returns fields for the show priority display.
      *
      * @return string[]
@@ -152,7 +165,7 @@ class DisplayHelper
     {
         return [
             'y'            => 'All',
-            'above_normal' => 'Above Normal',
+            'above_normal' => 'ASAP only',
             'n'            => 'None',
         ];
     }
