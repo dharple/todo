@@ -117,10 +117,6 @@ span.low-priority {
     display: initial;
 }
 
-.note {
-    font-size: x-small;
-}
-
 canvas.mainChart {
     width: 400px;
     height: max-content;
