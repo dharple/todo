@@ -44,12 +44,6 @@
     to
     <input type="submit" name="submitButton" value="Deactivate" />
     <input type="submit" name="submitButton" value="Activate" />
-    <br />
-    <input type="checkbox" name="resetStartTimes" value="yes" @checked(old('resetStartTimes')) /> <span class="note">Reset start times when making an inactive section active?</span>
-
-    <br />
-    <br />
-    <span class="note">Note: Open items that are in sections that are switched from Inactive to Active will have their created stamp set to the current time.</span>
 
     <br />
     <br />

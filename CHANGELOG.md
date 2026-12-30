@@ -31,6 +31,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "No Items".
 - Bulk add no longer adds some of the tasks when a save fails.
 
+### Removed
+
+- Re-activating a section no longer allows users to reset the creation times of
+  tasks.
+
 ### Security
 
 - Content-Security-Policy no longer allows every script and stylesheet on

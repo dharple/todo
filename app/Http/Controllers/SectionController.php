@@ -94,13 +94,6 @@ class SectionController extends Controller
                         $sections = $query->get();
 
                         foreach ($sections as $section) {
-                            if ($request->input('resetStartTimes') !== null) {
-                                Item::where('section_id', $section->id)
-                                    ->where('status', 'Open')
-                                    ->where('user_id', $user->id)
-                                    ->get()
-                                    ->each(fn (Item $item) => $item->save());
-                            }
                             $section->setStatus('Active')->save();
                         }
                     } elseif ($submitButton === 'Deactivate') {

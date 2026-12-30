@@ -226,14 +226,12 @@ class FormInputTest extends TestCase
                 'add_name'          => '',
                 'edit_name'         => 'New Name',
                 'edit_section_id'   => (string) $this->section->id,
-                'resetStartTimes'   => 'yes',
                 'submitButton'      => 'Add',
                 'toggle_section_id' => 'all',
             ])
             ->assertOk()
             ->assertSee('Please specify the name of the section to add.')
             ->assertSee('name="edit_name" value="New Name"', false)
-            ->assertSee('name="resetStartTimes" value="yes" checked', false)
             ->assertSee($this->selected('all'), false)
             ->getContent();
 
