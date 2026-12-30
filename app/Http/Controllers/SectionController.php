@@ -13,7 +13,6 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Models\Item;
 use App\Models\Section;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;

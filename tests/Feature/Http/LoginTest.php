@@ -88,7 +88,9 @@ class LoginTest extends TestCase
 
             $response->assertRedirect(route('login'));
             $this->assertSame(['username' => $username], session()->getOldInput());
-            $this->followRedirects($response)->assertOk()->assertSee($message)->assertSee('value="' . $username . '"', false);
+            $this->followRedirects($response)->assertOk()
+                ->assertSee($message)
+                ->assertSeeHtml('value="' . $username . '"');
         }
 
         $this->assertGuest();

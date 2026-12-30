@@ -94,9 +94,9 @@ class FormInputTest extends TestCase
             ->post('/account', ['fullname' => 'New Name', 'timezone' => 'America/Chicago'])
             ->assertOk()
             ->assertSee('Save failed')
-            ->assertSee('value="New Name"', false)
-            ->assertSee($this->selected('America/Chicago'), false)
-            ->assertDontSee($this->selected('America/New_York'), false);
+            ->assertSeeHtml('value="New Name"')
+            ->assertSeeHtml($this->selected('America/Chicago'))
+            ->assertDontSeeHtml($this->selected('America/New_York'));
     }
 
     /**
@@ -120,9 +120,9 @@ class FormInputTest extends TestCase
             ])
             ->assertOk()
             ->assertSee('Save failed')
-            ->assertSee(">Good &lt;task&gt;\nBad task</textarea>", false)
-            ->assertSee($this->selected($this->section->id), false)
-            ->assertSee($this->selected(3), false);
+            ->assertSeeHtml(">Good &lt;task&gt;\nBad task</textarea>")
+            ->assertSeeHtml($this->selected($this->section->id))
+            ->assertSeeHtml($this->selected(3));
 
         $this->assertSame(1, Item::count());
     }
@@ -140,8 +140,8 @@ class FormInputTest extends TestCase
                 'tasks'        => "One\nTwo",
             ])
             ->assertOk()
-            ->assertSee('></textarea>', false)
-            ->assertSee($this->selected(5), false);
+            ->assertSeeHtml('></textarea>')
+            ->assertSeeHtml($this->selected(5));
 
         $this->assertSame(3, Item::count());
     }
@@ -165,9 +165,9 @@ class FormInputTest extends TestCase
             ])
             ->assertOk()
             ->assertSee('Save failed')
-            ->assertSee('>New task</textarea>', false)
-            ->assertSee($this->selected($this->section->id), false)
-            ->assertSee($this->selected(3), false);
+            ->assertSeeHtml('>New task</textarea>')
+            ->assertSeeHtml($this->selected($this->section->id))
+            ->assertSeeHtml($this->selected(3));
     }
 
     /**
@@ -188,11 +188,11 @@ class FormInputTest extends TestCase
             ])
             ->assertOk()
             ->assertSee('Failed to edit items')
-            ->assertSee('>Changed task</textarea>', false)
-            ->assertSee('value="not a date"', false)
-            ->assertSee($this->selected('Closed'), false)
-            ->assertSee($this->selected($this->section->id), false)
-            ->assertSee($this->selected(3), false);
+            ->assertSeeHtml('>Changed task</textarea>')
+            ->assertSeeHtml('value="not a date"')
+            ->assertSeeHtml($this->selected('Closed'))
+            ->assertSeeHtml($this->selected($this->section->id))
+            ->assertSeeHtml($this->selected(3));
 
         $this->assertSame('Original task', $this->item->fresh()?->task);
     }
@@ -213,7 +213,7 @@ class FormInputTest extends TestCase
             ])
             ->assertOk()
             ->assertSee('Save failed')
-            ->assertSee('name="itemPriority[' . $this->item->id . ']" value="3"', false);
+            ->assertSeeHtml('name="itemPriority[' . $this->item->id . ']" value="3"');
     }
 
     /**
@@ -231,8 +231,8 @@ class FormInputTest extends TestCase
             ])
             ->assertOk()
             ->assertSee('Please specify the name of the section to add.')
-            ->assertSee('name="edit_name" value="New Name"', false)
-            ->assertSee($this->selected('all'), false)
+            ->assertSeeHtml('name="edit_name" value="New Name"')
+            ->assertSeeHtml($this->selected('all'))
             ->getContent();
 
         $this->assertSame(1, substr_count($html, $this->selected($this->section->id)));
@@ -246,7 +246,7 @@ class FormInputTest extends TestCase
         $this->followingRedirects()
             ->post('/sections', ['add_name' => 'Third', 'submitButton' => 'Add'])
             ->assertOk()
-            ->assertSee('name="add_name" value=""', false)
-            ->assertSee('>Third</option>', false);
+            ->assertSeeHtml('name="add_name" value=""')
+            ->assertSeeHtml('>Third</option>');
     }
 }

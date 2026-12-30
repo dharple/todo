@@ -67,7 +67,7 @@ class ErrorMessagesTest extends TestCase
         $this->followingRedirects()
             ->post('/', ['editButton' => 'Edit'])
             ->assertOk()
-            ->assertSee('<div class="alert alert-danger">Please select one or more items to edit</div>', false);
+            ->assertSeeHtml('<div class="alert alert-danger">Please select one or more items to edit</div>');
     }
 
     /**
@@ -109,7 +109,7 @@ class ErrorMessagesTest extends TestCase
         $this->withSharedError('Shared <error>')
             ->get($url)
             ->assertOk()
-            ->assertSee('<div class="alert alert-danger">Shared &lt;error&gt;</div>', false);
+            ->assertSeeHtml('<div class="alert alert-danger">Shared &lt;error&gt;</div>');
     }
 
     /**

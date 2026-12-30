@@ -72,8 +72,8 @@ class HomePageChartTest extends TestCase
 
         $this->get('/')
             ->assertOk()
-            ->assertSee('id="tasksByWeek"', false)
-            ->assertSee('id="tasksByWeek2"', false);
+            ->assertSeeHtml('id="tasksByWeek"')
+            ->assertSeeHtml('id="tasksByWeek2"');
     }
 
     /**
@@ -83,7 +83,7 @@ class HomePageChartTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertDontSee('id="tasksByWeek"', false)
-            ->assertDontSee('id="tasksByWeek2"', false);
+            ->assertDontSeeHtml('id="tasksByWeek"')
+            ->assertDontSeeHtml('id="tasksByWeek2"');
     }
 }
