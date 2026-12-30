@@ -15,7 +15,6 @@
     <br />
 
     Priority:
-    @php $selectedPriority = $selectedPriority; @endphp
     @include('partials.form.priority')
     <br />
 
