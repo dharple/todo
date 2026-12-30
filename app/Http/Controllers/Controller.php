@@ -14,6 +14,9 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\MessageBag;
+use Illuminate\Support\ViewErrorBag;
+use Illuminate\View\View;
 
 /**
  * Base controller class.
@@ -29,8 +32,25 @@ abstract class Controller
      */
     protected function redirectWithErrors(RedirectResponse $redirect, array $errors): RedirectResponse
     {
-        $redirect->with('controller_errors', $errors);
+        return empty($errors) ? $redirect : $redirect->withErrors($errors)->withInput();
+    }
 
-        return empty($errors) ? $redirect : $redirect->withInput();
+    /**
+     * Adds any errors found while loading a page to the ones from the previous
+     * request.  View::withErrors() on its own would replace them.
+     *
+     * @param View               $view   The view to add to.
+     * @param array<int, string> $errors The errors to report, if any.
+     */
+    protected function viewWithErrors(View $view, array $errors): View
+    {
+        if (empty($errors)) {
+            return $view;
+        }
+
+        $previous = session('errors');
+        $messages = new MessageBag($previous instanceof ViewErrorBag ? $previous->getBag('default')->getMessages() : []);
+
+        return $view->withErrors($messages->merge(new MessageBag(['page' => $errors])));
     }
 }

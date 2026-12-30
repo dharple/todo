@@ -67,7 +67,7 @@ class ItemController extends Controller
         $user = Auth::user();
         assert($user instanceof User);
 
-        $errors = session('controller_errors', []);
+        $errors = [];
 
         $config = $this->loadDisplayConfig($request);
 
@@ -98,12 +98,11 @@ class ItemController extends Controller
             $listOutput = $listDisplay->getOutput();
         }
 
-        return view('index', [
+        return $this->viewWithErrors(view('index', [
             'chartData'             => $itemStats->getWeeklySummary(4),
             'config'                => $config,
             'countOpen'             => $totalOpenCount,
             'countShown'            => $shownOpenCount,
-            'errors'                => $errors,
             'filterAgingValues'     => DisplayHelper::getFilterAgingValues(),
             'filterClosedValues'    => DisplayHelper::getFilterClosedValues(),
             'filterDeletedValues'   => DisplayHelper::getFilterDeletedValues(),
@@ -117,7 +116,7 @@ class ItemController extends Controller
             'showPriorityValues'    => DisplayHelper::getShowPriorityValues(),
             'timezones'             => timezone_identifiers_list(\DateTimeZone::PER_COUNTRY, 'US'),
             'user'                  => $user,
-        ]);
+        ]), $errors);
     }
 
     /**
@@ -187,7 +186,7 @@ class ItemController extends Controller
             }
         }
 
-        return redirect()->route('index')->with('controller_errors', $errors);
+        return $this->redirectWithErrors(redirect()->route('index'), $errors);
     }
 
     /**
@@ -206,7 +205,6 @@ class ItemController extends Controller
         $priorityLevels = DisplayHelper::getPriorityLevels();
 
         return view('item_bulk_add', [
-            'errors'           => session('controller_errors', []),
             'priorityLevels'   => $priorityLevels,
             'sections'         => $user->sections()->active()->orderBy('name')->get(),
             'selectedPriority' => $priorityLevels['normal'],
@@ -296,7 +294,6 @@ class ItemController extends Controller
         }
 
         return view('item_edit', [
-            'errors'          => session('controller_errors', []),
             'items'           => $items,
             'op'              => $op,
             'priorityLevels'  => $priorityLevels,
@@ -400,7 +397,7 @@ class ItemController extends Controller
         $user = Auth::user();
         assert($user instanceof User);
 
-        $errors = session('controller_errors', []);
+        $errors = [];
 
         $config = clone $this->loadDisplayConfig($request);
 
@@ -427,11 +424,10 @@ class ItemController extends Controller
         $listOutput  = $listDisplay->getOutput();
         $itemCount   = $listDisplay->getOutputCount()->getOpenCount();
 
-        return view('item_prioritize', [
-            'errors'   => $errors,
+        return $this->viewWithErrors(view('item_prioritize', [
             'hasItems' => ($itemCount > 0),
             'list'     => $listOutput,
-        ]);
+        ]), $errors);
     }
 
     /**

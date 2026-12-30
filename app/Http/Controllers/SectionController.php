@@ -38,7 +38,6 @@ class SectionController extends Controller
         assert($user instanceof User);
 
         return view('section_edit', [
-            'errors'   => session('controller_errors', []),
             'sections' => Section::where('user_id', $user->id)->orderBy('name')->get(),
         ]);
     }

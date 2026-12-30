@@ -76,9 +76,9 @@ class ItemOwnershipTest extends TestCase
      */
     private function assertReportsError(TestResponse $response, string $message): void
     {
-        $response->assertRedirect();
+        $response->assertRedirect()->assertSessionHasErrors();
 
-        $errors = session('controller_errors');
+        $errors = session('errors')->all();
         $this->assertCount(1, $errors);
         $this->assertStringContainsString($message, $errors[0]);
     }

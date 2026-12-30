@@ -116,13 +116,12 @@ class HistoryController extends Controller
                 break;
         }
 
-        return view('show_done', [
-            'errors' => $errors,
+        return $this->viewWithErrors(view('show_done', [
             'items'  => $items,
             'period' => $period,
             'sort'   => $sort,
             'view'   => $view,
             'year'   => $year,
-        ]);
+        ]), $errors);
     }
 }
