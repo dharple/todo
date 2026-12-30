@@ -16,4 +16,5 @@ return RectorConfig::configure()
     ->withPreparedSets(
         deadCode: true,
     )
+    ->withFluentCallNewLine()
     ->withComposerBased(laravel: true);
