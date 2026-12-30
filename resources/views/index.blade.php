@@ -222,14 +222,14 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <label for="fullnameInput" class="form-label">Full Name:</label>
-                        <input type="text" class="form-control" id="fullnameInput" name="fullname" placeholder="first last" value="{{ $user->getFullname() }}" data-lpignore="true">
+                        <input type="text" class="form-control" id="fullnameInput" name="fullname" placeholder="first last" value="{{ old('fullname', $user->getFullname()) }}" data-lpignore="true">
                     </div>
 
                     <div class="mb-3">
                         <label for="timezoneInput" class="form-label">Timezone:</label>
                         <select class="form-select" aria-label="Timezone Selection" name="timezone" id="timezoneInput">
                             @foreach ($timezones as $timezone)
-                                <option value="{{ $timezone }}" @if ($user->getTimezone() === $timezone) selected @endif>{{ $timezone }}</option>
+                                <option value="{{ $timezone }}" @selected(old('timezone', $user->getTimezone()) === $timezone)>{{ $timezone }}</option>
                             @endforeach
                         </select>
                     </div>

@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Login form is vertically centered again.
 - Printed chart is no longer fuzzy.
 - Select All and Select None work for users with no completed items.
+- Forms keep what was entered when a save fails.
+- Bulk add no longer adds some of the tasks when a save fails.
 
 ### Security
 

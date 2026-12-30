@@ -1,5 +1,5 @@
 <select name="{{ $selectName ?? 'priority' }}">
     @for ($priority = $priorityLevels['high']; $priority <= $priorityLevels['low']; $priority++)
-        <option value="{{ $priority }}" @if ($priority == ($selectedPriority ?? $priorityLevels['normal'])) selected @endif>{{ $priority }}</option>
+        <option value="{{ $priority }}" @selected($priority == ($selectedPriority ?? $priorityLevels['normal']))>{{ $priority }}</option>
     @endfor
 </select>

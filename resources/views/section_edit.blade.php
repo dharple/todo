@@ -9,7 +9,7 @@
     @csrf
 
     Add New:<br />
-    <input type="text" name="add_name" />
+    <input type="text" name="add_name" value="{{ old('add_name') }}" />
     <input type="submit" name="submitButton" value="Add" />
 
     <br />
@@ -21,11 +21,11 @@
     <select name="edit_section_id">
         <option value="">Choose...</option>
         @foreach ($sections as $section)
-            <option value="{{ $section->getId() }}">{{ $section->getName() }}</option>
+            <option value="{{ $section->getId() }}" @selected(old('edit_section_id') == $section->getId())>{{ $section->getName() }}</option>
         @endforeach
     </select>
     to
-    <input type="text" name="edit_name" />
+    <input type="text" name="edit_name" value="{{ old('edit_name') }}" />
     <input type="submit" name="submitButton" value="Rename" />
 
     <br />
@@ -36,16 +36,16 @@
     Change Status:<br />
     <select name="toggle_section_id">
         <option value="">Choose...</option>
-        <option value="all">All</option>
+        <option value="all" @selected(old('toggle_section_id') === 'all')>All</option>
         @foreach ($sections as $section)
-            <option value="{{ $section->getId() }}">{{ $section->getName() }}@if ($section->getStatus() === 'Inactive') (Inactive)@endif</option>
+            <option value="{{ $section->getId() }}" @selected(old('toggle_section_id') == $section->getId())>{{ $section->getName() }}@if ($section->getStatus() === 'Inactive') (Inactive)@endif</option>
         @endforeach
     </select>
     to
     <input type="submit" name="submitButton" value="Deactivate" />
     <input type="submit" name="submitButton" value="Activate" />
     <br />
-    <input type="checkbox" name="resetStartTimes" value="yes" /> <span class="note">Reset start times when making an inactive section active?</span>
+    <input type="checkbox" name="resetStartTimes" value="yes" @checked(old('resetStartTimes')) /> <span class="note">Reset start times when making an inactive section active?</span>
 
     <br />
     <br />

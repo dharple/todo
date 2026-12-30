@@ -46,7 +46,7 @@ class AccountController extends Controller
             $errors[] = sprintf('Failed to update user information: %s', $e->getMessage());
         }
 
-        return redirect()->route('index')->with('controller_errors', $errors);
+        return $this->redirectWithErrors(redirect()->route('index'), $errors);
     }
 
     /**

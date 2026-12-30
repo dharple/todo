@@ -26,21 +26,21 @@
 
         Section:
         @php
-            $selectedSection = $item->getId() ? $item->section_id : $sectionOverride;
+            $selectedSection = old('section.' . $itemId, $item->getId() ? $item->section_id : $sectionOverride);
             $selectName = 'section[' . $itemId . ']';
         @endphp
         @include('partials.form.section')
         <br />
 
         <span class="task-label">Task:</span>
-        <textarea name="task[{{ $itemId }}]" rows=1 cols=60>{{ $item->getTask() }}</textarea>
+        <textarea name="task[{{ $itemId }}]" rows=1 cols=60>{{ old('task.' . $itemId, $item->getTask()) }}</textarea>
         <br />
 
         @if ($op === 'edit')
             Status:
             <select name="status[{{ $itemId }}]">
             @foreach ($statuses as $status)
-                <option value="{{ $status }}" @if ($status === $item->getStatus()) selected @endif>
+                <option value="{{ $status }}" @selected($status === old('status.' . $itemId, $item->getStatus()))>
                     {{ $status }}
                 </option>
             @endforeach
@@ -52,7 +52,7 @@
 
         Priority:
         @php
-            $selectedPriority = $item->getId() ? $item->getPriority() : ($priorityLevels['normal'] ?? 5);
+            $selectedPriority = old('priority.' . $itemId, $item->getId() ? $item->getPriority() : ($priorityLevels['normal'] ?? 5));
             $selectName = 'priority[' . $itemId . ']';
         @endphp
         @include('partials.form.priority')
@@ -60,7 +60,7 @@
 
         @if ($op === 'edit')
             Completed:
-            <input type=text name="completed_at[{{ $itemId }}]" value="{{ $item->getCompletedAt() ? $item->getCompletedAt()->format('Y-m-d H:i:s') : '' }}">
+            <input type=text name="completed_at[{{ $itemId }}]" value="{{ old('completed_at.' . $itemId, $item->getCompletedAt()?->format('Y-m-d H:i:s')) }}">
             <br />
         @endif
 

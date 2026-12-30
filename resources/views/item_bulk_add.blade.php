@@ -11,18 +11,18 @@
     Bulk Adding...<br /><br />
 
     Section:
-    @include('partials.form.section')
+    @include('partials.form.section', ['selectedSection' => old('section', $selectedSection)])
     <br />
 
     Priority:
-    @include('partials.form.priority')
+    @include('partials.form.priority', ['selectedPriority' => old('priority', $selectedPriority)])
     <br />
 
     <table>
         <tr>
             <td>
                 Tasks (newline separated):<br />
-                <textarea name="tasks" cols=60 rows=15></textarea><br />
+                <textarea name="tasks" cols=60 rows=15>{{ old('tasks') }}</textarea><br />
             </td>
         </tr>
     </table>

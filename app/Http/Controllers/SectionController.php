@@ -118,6 +118,6 @@ class SectionController extends Controller
             }
         }
 
-        return redirect()->route('section_edit')->with('controller_errors', $errors);
+        return $this->redirectWithErrors(redirect()->route('section_edit'), $errors);
     }
 }

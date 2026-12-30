@@ -23,6 +23,7 @@ use App\Renderer\ListDisplay;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 /**
@@ -229,20 +230,25 @@ class ItemController extends Controller
         try {
             $tasks     = preg_split('/[\r\n]/', (string) $request->input('tasks', ''));
             $sectionId = $this->findSection($user, (int) $request->input('section', 0))->getId();
-            foreach ($tasks as $task) {
-                $task = trim((string) $task);
-                if ($task === '') {
-                    continue;
-                }
 
-                $item = new Item();
-                $item->section_id = $sectionId;
-                $item->setPriority((int) $request->input('priority', $priorityLevels['normal']))
-                    ->setStatus('Open')
-                    ->setTask($task)
-                    ->setUser($user)
-                    ->save();
-            }
+            // Add all of the tasks or none of them, so that submitting the form
+            // again after an error doesn't add any twice.
+            DB::transaction(function () use ($priorityLevels, $request, $sectionId, $tasks, $user) {
+                foreach ($tasks as $task) {
+                    $task = trim((string) $task);
+                    if ($task === '') {
+                        continue;
+                    }
+
+                    $item = new Item();
+                    $item->section_id = $sectionId;
+                    $item->setPriority((int) $request->input('priority', $priorityLevels['normal']))
+                        ->setStatus('Open')
+                        ->setTask($task)
+                        ->setUser($user)
+                        ->save();
+                }
+            });
         } catch (\Exception $e) {
             $errors[] = sprintf('Failed to add items: %s', $e->getMessage());
         }
@@ -251,7 +257,7 @@ class ItemController extends Controller
             return redirect()->route('index');
         }
 
-        return redirect()->route('item_bulk_add')->with('controller_errors', $errors);
+        return $this->redirectWithErrors(redirect()->route('item_bulk_add'), $errors);
     }
 
     /**
@@ -378,10 +384,10 @@ class ItemController extends Controller
 
         $itemIds = array_keys($taskData);
         if (count($itemIds) === 1 && $itemIds[0] === 'new') {
-            return redirect()->route('item_edit', ['op' => 'add'])->with('controller_errors', $errors);
+            return $this->redirectWithErrors(redirect()->route('item_edit', ['op' => 'add']), $errors);
         }
 
-        return redirect()->route('item_edit', ['op' => 'edit', 'ids' => $itemIds])->with('controller_errors', $errors);
+        return $this->redirectWithErrors(redirect()->route('item_edit', ['op' => 'edit', 'ids' => $itemIds]), $errors);
     }
 
     /**
@@ -469,7 +475,7 @@ class ItemController extends Controller
             return redirect()->route('index');
         }
 
-        return redirect()->route('item_prioritize')->with('controller_errors', $errors);
+        return $this->redirectWithErrors(redirect()->route('item_prioritize'), $errors);
     }
 
     /**
