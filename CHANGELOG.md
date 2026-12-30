@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   known data leak.
 - Sped up the home page by loading items for all sections in one query and
   computing average turnaround without hydrating every item.
+- Sped up the history page by loading sections in one query.
 - Updated 3rd party dependencies.
 
 ### Fixed

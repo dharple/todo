@@ -126,7 +126,7 @@ class ItemHistory extends AbstractItemAnalyzer
      */
     protected function execute(?DateTime $start = null, ?DateTime $end = null): Collection
     {
-        $qb = $this->createQueryBuilder($start, $end);
+        $qb = $this->createQueryBuilder($start, $end)->with('section');
 
         if ($this->ordering === static::ORDER_BY_SECTION) {
             $qb->leftJoin('section', 'section.id', '=', 'item.section_id')
