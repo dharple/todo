@@ -24,7 +24,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added the missing doctype, so browsers no longer render pages in quirks mode.
 - Login form is vertically centered again.
 - Printed chart is no longer fuzzy.
-- Select All and Select None work for users with no completed items.
+- Select All and Select None work for users with no completed items, and for
+  tasks that were ticked or unticked by hand.
 - Forms keep what was entered when a save fails.
 - The task list reports an error when it can't be loaded, instead of showing
   "No Items".

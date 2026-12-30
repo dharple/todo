@@ -80,10 +80,10 @@ $(document).ready(function() {
     }
 
     $('#select-all').on('click', function() {
-        $('input[type="checkbox"]').attr('checked', 'checked');
+        $('input[type="checkbox"]').prop('checked', true);
     });
 
     $('#select-none').on('click', function() {
-        $('input[type="checkbox"]').attr('checked', null);
+        $('input[type="checkbox"]').prop('checked', false);
     });
 });
