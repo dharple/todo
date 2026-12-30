@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Printed chart is no longer fuzzy.
 - Select All and Select None work for users with no completed items.
 - Forms keep what was entered when a save fails.
+- The task list reports an error when it can't be loaded, instead of showing
+  "No Items".
 - Bulk add no longer adds some of the tasks when a save fails.
 
 ### Security

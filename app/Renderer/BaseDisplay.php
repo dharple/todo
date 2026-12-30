@@ -14,7 +14,6 @@ declare(strict_types=1);
 namespace App\Renderer;
 
 use Exception;
-use Illuminate\Support\Facades\Log;
 
 /**
  * Common display methods.
@@ -54,15 +53,13 @@ abstract class BaseDisplay
 
     /**
      * Returns the generated output for this display.
+     *
+     * @throws Exception
      */
     public function getOutput(): string
     {
         if (!$this->outputBuilt) {
-            try {
-                $this->buildOutput();
-            } catch (Exception $e) {
-                Log::error(sprintf('caught exception while building output: %s', $e->getMessage()));
-            }
+            $this->buildOutput();
         }
 
         return $this->output;
