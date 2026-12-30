@@ -60,7 +60,9 @@
             Items Shown / Open: {{ $countShown }} / {{ $countOpen }}
         </div>
         <div class="col-sm-12 col-lg-4 chartContainer">
-            <canvas id="tasksByWeek" class="mainChart" data-chart="{{ json_encode($chartData) }}"></canvas>
+            @if ($itemStats->doneTotal() > 0)
+                <canvas id="tasksByWeek" class="mainChart" data-chart="{{ json_encode($chartData) }}"></canvas>
+            @endif
         </div>
         <div class="col-sm-12 col-lg-4 text-lg-end">
             Filter Closed Items:&nbsp;&nbsp;

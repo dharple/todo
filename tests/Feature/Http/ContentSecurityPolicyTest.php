@@ -13,7 +13,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature\Http;
 
+use App\Models\Item;
+use App\Models\Section;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -95,6 +98,22 @@ class ContentSecurityPolicyTest extends TestCase
             'password' => 'hashed',
             'fullname' => 'Test User',
             'timezone' => 'UTC',
+        ]);
+
+        $section = Section::create([
+            'name'    => 'Section',
+            'status'  => 'Active',
+            'user_id' => $user->id,
+        ]);
+
+        // The chart is only shown once an item is completed.
+        Item::create([
+            'completed_at' => Carbon::now(),
+            'priority'     => 5,
+            'section_id'   => $section->id,
+            'status'       => 'Closed',
+            'task'         => 'Task',
+            'user_id'      => $user->id,
         ]);
 
         $html = (string) $this->actingAs($user)->get('/')->assertOk()->getContent();
