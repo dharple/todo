@@ -41,6 +41,10 @@ class HomePageQueryCountTest extends TestCase
     {
         parent::setUp();
 
+        // Mid-year, so that completion dates never cross into another year.
+        // 🎶 No man's world, it's the Ides of March 🎶
+        Carbon::setTestNow('2026-03-15 12:00:00');
+
         $this->user = User::create([
             'fullname' => 'Test User',
             'password' => 'hashed',
