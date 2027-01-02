@@ -37,11 +37,7 @@
             "cooldown": {
                 "period": "3 days",
                 "ignore": {
-                    "outsanity/*": "internal packages",
-                    "nesbot/carbon": {
-                        "constraint": "3.17.0",
-                        "reason": "Security fix; remove after 2026-12-29"
-                    }
+                    "outsanity/*": "internal packages"
                 }
             }
         }
